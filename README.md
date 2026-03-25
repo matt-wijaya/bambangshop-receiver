@@ -85,5 +85,8 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+1) Menurut saya, RwLock<> digunakan karena aplikasi kita jauh lebih sering membaca data (melihat notifikasi) daripada menulis (menerima notifikasi baru). RwLock<> mengizinkan banyak thread membaca secara bersamaan tanpa saling tunggu. Jika pakai Mutex<>, semua proses (termasuk membaca) harus antre satu per satu, sehingga performa web akan menjadi sangat lambat.
+
+2) lazy_static diperlukan karena di Rust, Vec dan DashMap butuh alokasi memori saat runtime, sehingga tidak bisa dijadikan variabel statis biasa yang butuh ukuran pasti di awal (compile-time). Berbeda dengan Java, Rust sangat ketat soal keamanan memori. Rust secara otomatis melarang kita mengubah variabel statis global secara langsung untuk mencegah terjadinya data race (bertabrakannya data) saat diakses banyak thread bersamaan.
 
 #### Reflection Subscriber-2
